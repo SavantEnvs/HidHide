@@ -1,0 +1,12 @@
+project: savantenvs/HidHide
+target: diag_json
+duration: 1200
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/diag_json/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_diag_json
+    libfuzzer: true
+    timeout: 5

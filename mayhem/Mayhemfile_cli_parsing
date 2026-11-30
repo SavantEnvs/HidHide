@@ -1,0 +1,12 @@
+project: savantenvs/HidHide
+target: cli_parsing
+duration: 1200
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/cli_parsing/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_cli_parsing
+    libfuzzer: true
+    timeout: 5
